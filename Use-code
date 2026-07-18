@@ -1,0 +1,123 @@
+# Day 1
+   1  clear
+    2  sudo apt update && sudo apt upgrade -y
+    3  sudo apt install -y docker.io
+    4  sudo systemctl enable docker
+    5  sudo systemctl start docker
+    6  sudo usermod -aG docker $USER
+    7  exit
+    8  docker --version
+    9  doker ps
+   10  docker ps
+   11  docker ps -a
+   12  sudo sysctl -w vm.max_map_count=262144
+   13  echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
+   14  docker run -d --name sonarqube \ -p 9000:9000 sonarqube:community
+   15  docker run -d --name sonarqube   -p 9000:9000   sonarqube:community
+   16  docker ps
+   17  docker logs -f sonarqube
+   18  docker ps
+   19  ls
+   20  mkdir Documents
+   21  ls
+   22  cd Documents/
+   23  git clone https://github.com/spring-projects/spring-petclinic.git
+   24  cd spring-petclinic
+   25  ls
+   26  mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar   -Dsonar.projectKey=test-project   -Dsonar.projectName='test-project'   -Dsonar.host.url=http://13.127.159.157:9000   -Dsonar.token=sqp_41dcd752950cbfef536bb22eaf320521e841cfa3
+   27  sudo apt install -y maven default-jdk
+   28  mvn -version
+   29  mvn --version
+   30  sudo apt update
+   31  sudo apt install maven -y
+   32  df -h
+   33  sudo dpkg --configure -a
+   34  sudo apt clean
+   35  sudo apt autoclean
+   36  sudo dpkg --configure -a
+   37  df -h
+   38  sudo rm -rf /var/lib/apt/lists/*
+   39  sudo apt update
+   40  df -h
+   41  sudo apt install -y openjdk-17-jdk-headless maven
+   42  df -h
+   43  lsblk
+   44  df -h
+   45  lsblk
+   46  df -h
+   47  lsblk
+   48  sudo growpart /dev/nvme0n1
+   49  sudo growpart /dev/nvme0n1 1
+   50  sudo resize2fs /dev/nvme0n1p1
+   51  df -h
+   52  sudo apt install -y openjdk-17-jdk-headless maven
+   53  sudo apt clean
+   54  sudo apt autoclean
+   55  sudo dpkg --configure -a
+   56  sudo apt update
+   57  sudo apt install maven -y
+   58  sudo apt update && sudo apt install default-jdk -y
+   59  sudo dpkg --remove --force-remove-reinstreq libibus-1.0-5
+   60  sudo apt autoremove -y
+   61  sudo apt update
+   62  sudo apt install -f
+   63  java -version
+   64  mvn -version
+   65  mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar   -Dsonar.projectKey=test-project   -Dsonar.projectName='test-project'   -Dsonar.host.url=http://13.127.159.157:9000   -Dsonar.token=<your-token>
+   66  mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar   -Dsonar.projectKey=test-project   -Dsonar.projectName='test-project'   -Dsonar.host.url=http://13.127.159.157:9000   -Dsonar.token=sqp_41dcd752950cbfef536bb22eaf320521e841cfa3
+   67  mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+   68  systemctl status sonarqube
+   69  docker log sonarqube
+   70  docker log -f sonarqube
+   71  docker --help
+   72  docker ps
+   73  docker ps -a
+   74  docker start sonarqube
+   75  docker ps
+   76  cat > run-sonar.sh << 'EOF' mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dtest='!PostgresIntegrationTests' -DfailIfNoTests=false -Dsonar.projectKey=test-project -Dsonar.projectName=test-project -Dsonar.host.url=http://13.127.159.157:9000 -Dsonar.token=sqp_41dcd752950cbfef536bb22eaf320521e841cfa3 EOF
+
+
+
+   77  cat > run-sonar.sh << 'EOF' mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dtest='!PostgresIntegrationTests' -DfailIfNoTests=false -Dsonar.projectKey=test-project -Dsonar.projectName=test-project -Dsonar.host.url=http://13.127.159.157:9000 -Dsonar.token=sqp_41dcd752950cbfef536bb22eaf320521e841cfa3 EOF
+
+
+
+
+   78  echo 'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dtest="!PostgresIntegrationTests" -DfailIfNoTests=false -Dsonar.projectKey=test-project -Dsonar.projectName=test-project -Dsonar.host.url=http://13.127.159.157:9000 -Dsonar.token=sqp_41dcd752950cbfef536bb22eaf320521e841cfa3' > run-sonar.sh
+   79  bash run-sonar.sh
+   80  vim run-sonar.sh
+   81  bash run-sonar.sh
+   82  mv run-sonar.sh ../run-sonar.sh
+   83  ls
+   84  cd ..
+   85  ls
+   86  bash run-sonar.sh
+   87  vim run-sonar.sh
+   88  bash run-sonar.sh
+   89  docker ps
+   90  docker start sonarqube
+   91  curl -I http://13.127.159.157:9000
+   92  docker ps
+   93  curl -I http://13.127.159.157:9000
+   94  bash run-sonar.sh
+   95  curl -I http://13.127.159.157:9000
+   96  docker ps
+   97  dmesg -T | grep -i "out of memory" -A 5
+   98  docker logs sonarqube --tail 50
+   99  free -h
+  100  top
+  101  docker logs sonarqube --tail 100
+  102  dmesg -T | grep -i "killed process"
+  103  sudo fallocate -l 2G /swapfile
+  104  sudo chmod 600 /swapfile
+  105  sudo mkswap /swapfile
+  106  sudo swapon /swapfile
+  107  echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+  108  free -h
+  109  docker restart sonarqube
+  110  sleep 30
+  111  docker ps
+  112  bash run-sonar.sh
+  113  docker ps
+  114  free -h
+  
